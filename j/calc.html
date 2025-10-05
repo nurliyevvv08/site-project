@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <style>
+        body {
+          font-family: Arial, sans-serif;
+          background: #2d5898;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          height: 100vh;
+        }
+        .calculator {
+          background: rgb(255, 255, 255);
+          padding: 30px;
+          border-radius: 20px;
+          box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+          width: 320px;
+        }
+        h2 {
+          text-align: center;
+          margin-bottom: 20px;
+        }
+        label {
+          display: block;
+          margin-bottom: 6px;
+          font-weight: bold;
+        }
+        input {
+          width: 100%;
+          padding: 8px;
+          margin-bottom: 15px;
+          border: 1px solid #ccc;
+          border-radius: 10px;
+          font-size: 14px;
+        }
+        button {
+          width: 100%;
+          background: #007bff;
+          color: white;
+          border: none;
+          padding: 10px;
+          border-radius: 10px;
+          font-size: 16px;
+          cursor: pointer;
+        }
+        button:hover {
+          background: #0056b3;
+        }
+        .result {
+          margin-top: 15px;
+          font-size: 18px;
+          text-align: center;
+          font-weight: bold;
+        }
+      </style>
+    </head>
+    <body>
+    
+      <div class="calculator">
+        <h2>Калькулятор зарплаты</h2>
+    
+        <label for="rate">Ставка (₸/час):</label>
+        <input type="number" id="rate" placeholder="Например: 1500">
+    
+        <label for="hours">Количество часов:</label>
+        <input type="number" id="hours" placeholder="Например: 160">
+    
+        <label for="tax">Налог (%):</label>
+        <input type="number" id="tax" placeholder="Например: 10">
+    
+        <button onclick="calculateSalary()">Рассчитать</button>
+    
+        <div class="result" id="result"></div>
+      </div>
+    
+      <script>
+        function calculateSalary() {
+          const rate = parseFloat(document.getElementById('rate').value);
+          const hours = parseFloat(document.getElementById('hours').value);
+          const tax = parseFloat(document.getElementById('tax').value);
+    
+          if (isNaN(rate) || isNaN(hours) || isNaN(tax)) {
+            document.getElementById('result').innerText = "❗Пожалуйста, заполните все поля.";
+            return;
+          }
+    
+          const gross = rate * hours;
+          const net = gross - (gross * (tax / 100));
+    
+          document.getElementById('result').innerText =
+            `💰 Ваша зарплата после налога: ${net.toFixed(2)} ₸`;
+        }
+      </script>
+</body>
+</html>
